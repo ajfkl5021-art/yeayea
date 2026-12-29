@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fbf7f0">
+<title>For Kejsi ♡</title>
+<style>
+:root{--paper:#fbf7f0;--ink:#302a27;--muted:#8b7d73;--rose:#a64d5d;--rose2:#c77d86;--line:#eadfd6;--soft:#f1e7df}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--paper);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+body{min-height:100svh;overflow:hidden}
+main{min-height:100svh;display:grid;place-items:center;padding:30px 23px}
+.screen{width:min(100%,450px);text-align:center;display:none;animation:appear .55s ease both}
+.screen.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+.eyebrow{font:10px/1.5 Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:31px}
+.heart{color:var(--rose);font:42px/1 Georgia;margin:0 0 24px}
+h1{font-size:clamp(32px,8vw,44px);font-weight:normal;line-height:1.13;margin:0 0 18px;letter-spacing:-.045em}
+p{font:14px/1.85 Arial,sans-serif;color:var(--muted);margin:0 auto;max-width:335px}
+.primary{margin-top:35px;background:var(--rose);color:white;border-radius:999px;padding:16px 35px;font:11px Arial,sans-serif;letter-spacing:.16em;min-width:172px;box-shadow:0 8px 22px #a64d5d24;transition:transform .2s,background .2s}
+.primary:active{transform:scale(.97)}
+.primary:hover{background:#91404f}
+.kicker{font:10px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--rose);margin-bottom:21px}
+.stepmark{display:flex;justify-content:center;gap:7px;margin:0 0 34px}
+.stepmark i{width:5px;height:5px;border-radius:50%;background:#e3d5cb;display:block}
+.stepmark i.on{background:var(--rose);width:18px;border-radius:8px}
+.quote{font-size:clamp(25px,6.5vw,33px);line-height:1.32;margin:0 auto 18px;max-width:365px}
+.question{font-size:clamp(32px,8vw,43px);margin-top:27px}
+.actions{display:flex;justify-content:center;align-items:center;gap:14px;margin:35px auto 0;min-height:58px;position:relative}
+.choice{border-radius:999px;padding:15px 29px;font:12px Arial,sans-serif;letter-spacing:.11em;min-width:120px}
+.yes{background:var(--rose);color:white;box-shadow:0 8px 22px #a64d5d24}
+.no{background:var(--soft);color:#6f625a;transition:transform .18s}
+.smallnote{font:11px/1.7 Arial,sans-serif;color:#a99b91;margin:23px auto 0;max-width:280px}
+.final-heart{font-size:54px;color:var(--rose);margin-bottom:22px;animation:pulse 1.2s infinite alternate}
+@keyframes pulse{to{transform:scale(1.12)}}
+.final-title{font-size:clamp(39px,10vw,54px);color:var(--rose);letter-spacing:-.05em}
+.final-sub{font:17px/1.6 Georgia,serif!important;color:var(--ink)!important;margin:20px auto 12px}
+.final-note{margin-top:35px;font-size:12px}
+footer{position:fixed;bottom:calc(17px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;font:9px Arial,sans-serif;letter-spacing:.18em;color:#b3a69c}
+.sparkle{position:fixed;pointer-events:none;z-index:5;font-size:19px;animation:float 1.8s ease-out forwards}
+@keyframes float{to{transform:translate(var(--x),-105vh) rotate(230deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<main>
+<section class="screen active" id="s1">
+  <div class="eyebrow">A little something for you</div>
+  <div class="heart">♡</div>
+  <h1>Hey, Kejsi.</h1>
+  <p>I made you a tiny something. Nothing complicated — just keep tapping.</p>
+  <button class="primary" data-next="s2">I'M LISTENING</button>
+</section>
+
+<section class="screen" id="s2">
+  <div class="stepmark"><i class="on"></i><i></i><i></i><i></i></div>
+  <div class="eyebrow">Just one thing first</div>
+  <div class="heart">✧</div>
+  <h1>Before the year ends…</h1>
+  <p>I wanted to make sure I didn't let this moment pass without telling you something.</p>
+  <button class="primary" data-next="s3">GO ON</button>
+</section>
+
+<section class="screen" id="s3">
+  <div class="stepmark"><i class="on"></i><i class="on"></i><i></i><i></i></div>
+  <div class="eyebrow">A little honesty</div>
+  <div class="heart">♡</div>
+  <h1>I've really liked getting closer to you.</h1>
+  <p>The conversations, the laughs, the little moments… they've started to mean a lot to me.</p>
+  <button class="primary" data-next="s4">ONE MORE THING</button>
+</section>
+
+<section class="screen" id="s4">
+  <div class="stepmark"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+  <div class="eyebrow">So, about us</div>
+  <div class="kicker">The question I've been saving</div>
+  <div class="quote">We've been in the <span style="color:var(--rose);font-style:italic">“almost”</span> for a while.</div>
+  <p>And honestly, I'd quite like to leave that in the past.</p>
+  <h1 class="question">Kejsi, will you be my girlfriend?</h1>
+  <div class="actions">
+    <button class="choice yes" id="yes">YES ♡</button>
+    <button class="choice no" id="no">NO</button>
+  </div>
+  <div class="smallnote">No pressure — I just wanted to ask you properly. ❤️</div>
+</section>
+
+<section class="screen" id="done">
+  <div class="eyebrow">A new little chapter</div>
+  <div class="final-heart">♡</div>
+  <h1 class="final-title">Officially us.</h1>
+  <p class="final-sub">Happy New Year, girlfriend.</p>
+  <p>I'm really happy it's you, Kejsi.</p>
+  <p class="final-note">Take a screenshot of this and send it to me :)</p>
+</section>
+
+<section class="screen" id="declined">
+  <div class="eyebrow">Whatever your answer</div>
+  <div class="heart">♡</div>
+  <h1>Thank you for being honest, Kejsi.</h1>
+  <p>Whatever you decide, I'm glad I got to ask you properly.</p>
+</section>
+</main>
+<footer>MADE WITH A LITTLE COURAGE & A LOT OF HEART</footer>
+<script>
+const screens=[...document.querySelectorAll('.screen')];
+function show(id){screens.forEach(s=>s.classList.toggle('active',s.id===id));}
+document.querySelectorAll('[data-next]').forEach(btn=>btn.addEventListener('click',()=>show(btn.dataset.next)));
+const no=document.getElementById('no');
+let dodges=0;
+function dodge(){
+  if(dodges>=3){show('declined');return;}
+  dodges++;
+  const x=(Math.random()-.5)*Math.min(125,window.innerWidth*.32);
+  const y=(Math.random()-.5)*65;
+  no.style.transform=`translate(${x}px,${y}px)`;
+}
+no.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')dodge();});
+no.addEventListener('click',()=>show('declined'));
+no.addEventListener('touchstart',e=>{if(dodges<3){e.preventDefault();dodge();}},{passive:false});
+function celebrate(){
+ show('done');
+ const symbols=['♡','✦','✧','♥'];
+ for(let i=0;i<30;i++){
+  const el=document.createElement('span');el.className='sparkle';el.textContent=symbols[i%symbols.length];
+  el.style.left=(Math.random()*100)+'vw';el.style.bottom='-30px';
+  el.style.color=i%2?'#a64d5d':'#c99a83';
+  el.style.setProperty('--x',((Math.random()-.5)*190)+'px');
+  el.style.animationDelay=(Math.random()*.7)+'s';
+  document.body.appendChild(el);setTimeout(()=>el.remove(),3000);
+ }
+}
+document.getElementById('yes').addEventListener('click',celebrate);
+</script>
+</body>
+</html>
